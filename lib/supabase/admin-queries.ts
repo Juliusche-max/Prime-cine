@@ -106,7 +106,7 @@ export async function listSentNotifications() {
   if (error) return [];
 
   const groups = new Map<string, { title: string; body: string; link: string | null; created_at: string; recipients: number }>();
-  for (const n of data) {
+  for (const n of data as any[]) {
     const key = `${n.title}__${n.body}__${n.created_at}`;
     const existing = groups.get(key);
     if (existing) existing.recipients += 1;
@@ -155,7 +155,7 @@ export async function getAnalytics(): Promise<AnalyticsSnapshot> {
   ]);
 
   const usersByDayMap = new Map<string, number>();
-  (profiles ?? []).forEach((p) => {
+  (profiles ?? [] as any[]).forEach((p: any) => {
     const day = new Date(p.created_at).toISOString().slice(0, 10);
     usersByDayMap.set(day, (usersByDayMap.get(day) ?? 0) + 1);
   });
@@ -165,11 +165,11 @@ export async function getAnalytics(): Promise<AnalyticsSnapshot> {
     .map(([day, count]) => ({ day: day.slice(5), count }));
 
   const roleBreakdownMap = new Map<string, number>();
-  (profiles ?? []).forEach((p) => roleBreakdownMap.set(p.role, (roleBreakdownMap.get(p.role) ?? 0) + 1));
+  (profiles ?? [] as any[]).forEach((p: any) => roleBreakdownMap.set(p.role, (roleBreakdownMap.get(p.role) ?? 0) + 1));
   const roleBreakdown = Array.from(roleBreakdownMap.entries()).map(([role, count]) => ({ role, count }));
 
   const typeMap = new Map<string, number>();
-  (titles ?? []).forEach((t) => typeMap.set(t.type, (typeMap.get(t.type) ?? 0) + 1));
+  (titles ?? [] as any[]).forEach((t: any) => typeMap.set(t.type, (typeMap.get(t.type) ?? 0) + 1));
   const titlesByType = Array.from(typeMap.entries()).map(([type, count]) => ({ type, count }));
 
   return {
