@@ -90,7 +90,7 @@ export interface Database {
         };
         Insert: Partial<Database["public"]["Tables"]["episodes"]["Row"]> & { title_id: string; episode_number: number; title: string };
         Update: Partial<Database["public"]["Tables"]["episodes"]["Row"]>;
-        Rela...[truncated]
+        Relationships: [];
       };
       comments: {
         Row: {
