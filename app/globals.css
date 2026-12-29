@@ -110,4 +110,24 @@ input:focus-visible,
   overflow: hidden;
 }
 .line-clamp-3 {
-  display: -we...[truncated
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #141414 25%, #1f1f1f 37%, #141414 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+
+/* Prime Ciné streaming finish */
+body { background: #050505; color: #f7f7f7; }
+.film-divider { opacity: .25; }
+.row-scroll { scrollbar-width: none; }
+.row-scroll::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) {
+  .row-scroll { padding-left: 10px; padding-right: 10px; }
+}
