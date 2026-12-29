@@ -1,114 +1,98 @@
-s
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+import type { Metadata } from "next";
+import { Fraunces, Inter } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
+import BrandIntro from "@/components/layout/BrandIntro";
+import MobileDock from "@/components/layout/MobileDock";
 
-:root {
-  --font-display: "Fraunces", serif;
-  --font-sans: "Inter", sans-serif;
-}
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
 
-* {
-  scroll-behavior: smooth;
-}
+const sans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700", "800"],
+});
 
-body {
-  background-color: #0a0a0a;
-  color: #f5f5f0;
-}
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://primecine.cm";
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #e4142d;
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Prime Ciné — Le cinéma camerounais, en streaming",
+    template: "%s | Prime Ciné",
+  },
+  description:
+    "Films, séries, documentaires et télé-réalité 100% camerounais. Découvrez Zéro Couple et bien plus sur Prime Ciné.",
+  keywords: ["Prime Ciné", "cinéma camerounais", "streaming Cameroun", "Zéro Couple", "films camerounais", "séries africaines"],
+  authors: [{ name: "Prime Ciné" }],
+  creator: "Prime Ciné",
+  applicationName: "Prime Ciné",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: siteUrl,
+    siteName: "Prime Ciné",
+    title: "Prime Ciné — Le cinéma camerounais, en streaming",
+    description: "Films, séries, documentaires et télé-réalité 100% camerounais.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Prime Ciné" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Prime Ciné — Le cinéma camerounais, en streaming",
+    description: "Films, séries, documentaires et télé-réalité 100% camerounais.",
+    images: ["/og-image.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  alternates: {
+    canonical: siteUrl,
+  },
+};
 
-/* Signature: perforated film-strip divider */
-.film-divider {
-  position: relative;
-  height: 18px;
-  background-image:
-    radial-gradient(circle, #1f1f1f 2.5px, transparent 2.6px);
-  background-size: 22px 18px;
-  background-position: center;
-  opacity: 0.6;
-}
+export const viewport = {
+  themeColor: "#0A0A0A",
+  width: "device-width",
+  initialScale: 1,
+};
 
-.film-divider::before,
-.film-divider::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: #1f1f1f;
-}
-.film-divider::before {
-  top: 3px;
-}
-.film-divider::after {
-  bottom: 3px;
-}
-
-/* Ticket-stub hover corner on cards */
-.stub-corner {
-  clip-path: polygon(
-    0 0, 100% 0, 100% 100%, 12px 100%,
-    12px calc(100% - 4px), 0 calc(100% - 4px)
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="fr" className={`${display.variable} ${sans.variable}`}>
+      <body className="font-sans bg-void text-bone antialiased">
+        <BrandIntro />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-prime focus:px-4 focus:py-2 focus:text-white"
+        >
+          Aller au contenu principal
+        </a>
+        <SiteChrome navbar={<Navbar />} footer={<Footer />}>
+          <main id="main-content" className="min-h-screen pb-20 md:pb-0">
+            {children}
+          </main>
+        </SiteChrome>
+        <MobileDock />
+      </body>
+    </html>
   );
 }
-
-/* Row scroll snap */
-.row-scroll {
-  scroll-snap-type: x proximity;
-}
-.row-scroll > * {
-  scroll-snap-align: start;
-}
-.row-scroll::-webkit-scrollbar {
-  height: 0px;
-}
-
-/* Focus visibility - accessibility */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid #e4142d;
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-.text-balance {
-  text-wrap: balance;
-}
-
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.line-clamp-3 {
-  display: -we...[truncated]
