@@ -30,6 +30,10 @@ export default async function HomePage() {
 
   return (
     <div>
+      <div className="mx-4 mb-8 mt-20 flex items-center justify-center gap-3 rounded-full border border-[#29446d] bg-[#071321]/90 px-4 py-3 text-center text-sm font-semibold text-[#9ec9ff] shadow-[0_0_24px_rgba(40,105,180,.12)] md:mx-10 md:mt-24 md:mb-10 md:py-4 md:text-lg">
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#19e83b] shadow-[0_0_14px_#19e83b]" />
+        Suivez Prime Ciné sur les réseaux — restez informés
+      </div>
       <Hero titles={heroTitles} />
       <FilmDivider />
       <div className="space-y-6 py-8 md:py-10">
