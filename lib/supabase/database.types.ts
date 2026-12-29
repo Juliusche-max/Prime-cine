@@ -21,11 +21,13 @@ export interface Database {
         };
         Insert: Partial<Database["public"]["Tables"]["profiles"]["Row"]> & { id: string };
         Update: Partial<Database["public"]["Tables"]["profiles"]["Row"]>;
+        Relationships: [];
       };
       genres: {
         Row: { id: string; name: string; slug: string };
         Insert: Partial<Database["public"]["Tables"]["genres"]["Row"]>;
         Update: Partial<Database["public"]["Tables"]["genres"]["Row"]>;
+        Relationships: [];
       };
       titles: {
         Row: {
@@ -58,16 +60,19 @@ export interface Database {
         };
         Insert: Partial<Database["public"]["Tables"]["titles"]["Row"]> & { slug: string; title: string };
         Update: Partial<Database["public"]["Tables"]["titles"]["Row"]>;
+        Relationships: [];
       };
       title_genres: {
         Row: { title_id: string; genre_id: string };
         Insert: Database["public"]["Tables"]["title_genres"]["Row"];
         Update: Partial<Database["public"]["Tables"]["title_genres"]["Row"]>;
+        Relationships: [];
       };
       cast_members: {
         Row: { id: string; title_id: string; name: string; role_name: string; photo_url: string | null; sort_order: number };
         Insert: Partial<Database["public"]["Tables"]["cast_members"]["Row"]> & { title_id: string; name: string; role_name: string };
         Update: Partial<Database["public"]["Tables"]["cast_members"]["Row"]>;
+        Relationships: [];
       };
       episodes: {
         Row: {
@@ -85,6 +90,7 @@ export interface Database {
         };
         Insert: Partial<Database["public"]["Tables"]["episodes"]["Row"]> & { title_id: string; episode_number: number; title: string };
         Update: Partial<Database["public"]["Tables"]["episodes"]["Row"]>;
+        Rela...[truncated]
       };
       comments: {
         Row: {
