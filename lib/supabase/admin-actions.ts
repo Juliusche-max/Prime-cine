@@ -309,7 +309,7 @@ export async function sendNotificationAction(formData: FormData): Promise<Action
   let userIds: string[] = [];
   if (target === "all") {
     const { data } = await supabase.from("profiles").select("id");
-    userIds = (data ?? []).map((p) => p.id);
+    userIds = (data ?? []).map((p: { id: string }) => p.id);
   } else {
     const { data } = await supabase.from("profiles").select("id").eq("username", target).maybeSingle();
     if (!data) return { error: "Utilisateur introuvable." };
