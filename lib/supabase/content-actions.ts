@@ -9,7 +9,7 @@ async function requireUser() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  return { supabase, user };
+  return { supabase: supabase as any, user };
 }
 
 export async function toggleMyListAction(titleId: string) {
