@@ -16,7 +16,7 @@ interface ProgressRow {
 
 export default function WatchPageClient({ title, progressRows }: { title: Title; progressRows: ProgressRow[] }) {
   const isSeries = !!title.episodes && title.episodes.length > 0;
-  const episodes = title.episodes ?? [];
+  const episodes = useMemo(() => title.episodes ?? [], [title.episodes]);
 
   const progressByEpisode = useMemo(() => {
     const map = new Map<string | "movie", ProgressRow>();

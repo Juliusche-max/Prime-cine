@@ -21,7 +21,7 @@ async function requireStaff(minRole: "moderator" | "admin" | "super_admin" = "mo
   const profile = profileData as any;
   const order = { moderator: 0, admin: 1, super_admin: 2 };
   const ok = !!profile && order[profile.role as keyof typeof order] >= order[minRole];
-  return { supabase, ok, profile };
+  return { supabase: supabase as any, ok, profile };
 }
 
 // ---------------------------------------------------------------------------
@@ -60,7 +60,7 @@ export async function upsertTitleAction(formData: FormData): Promise<ActionResul
 
   let titleId = id;
   if (id) {
-    const { error } = await supabase.from("titles").update(payload as any).eq("id", id);
+    const { error } = await (supabase as any).from("titles").update(payload).eq("id", id);
     if (error) return { error: "Impossible de mettre à jour ce titre : " + error.message };
   } else {
     const { data, error } = await supabase
@@ -69,14 +69,14 @@ export async function upsertTitleAction(formData: FormData): Promise<ActionResul
       .select("id")
       .single();
     if (error) return { error: "Impossible de créer ce titre : " + error.message };
-    titleId = data.id;
+    titleId = (data as { id: string }).id;
   }
 
   // Sync genres (delete + re-insert is simplest/most correct for a small list)
   const genreIds = formData.getAll("genreIds").map(String).filter(Boolean);
   await supabase.from("title_genres").delete().eq("title_id", titleId);
   if (genreIds.length) {
-    await supabase.from("title_genres").insert(genreIds.map((genre_id) => ({ title_id: titleId, genre_id })));
+    await (supabase as any).from("title_genres").insert(genreIds.map((genre_id) => ({ title_id: titleId, genre_id })));
   }
 
   revalidatePath("/admin/movies");
@@ -309,7 +309,7 @@ export async function sendNotificationAction(formData: FormData): Promise<Action
   let userIds: string[] = [];
   if (target === "all") {
     const { data } = await supabase.from("profiles").select("id");
-    userIds = (data ?? []).map((p) => p.id);
+    userIds = (data ?? []).map((p: { id: string }) => p.id);
   } else {
     const { data } = await supabase.from("profiles").select("id").eq("username", target).maybeSingle();
     if (!data) return { error: "Utilisateur introuvable." };

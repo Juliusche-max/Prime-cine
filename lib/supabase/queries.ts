@@ -192,7 +192,7 @@ export async function getCurrentProfile() {
     if (!auth.user) return null;
 
     const { data } = await supabase.from("profiles").select("*").eq("id", auth.user.id).single();
-    return data ? { ...data, email: auth.user.email } : null;
+    return data ? { ...(data as any), email: auth.user.email } : null;
   } catch {
     return null;
   }
@@ -218,7 +218,7 @@ export async function getRecommendedTitles(excludeId?: string, limit = 12): Prom
       supabase.from("watch_progress").select("title_id").eq("user_id", auth.user.id),
     ]);
 
-    const interactedIds = new Set([...(listRows ?? []).map((r) => r.title_id), ...(progressRows ?? []).map((r) => r.title_id)]);
+    const interactedIds = new Set([...(listRows ?? [] as any[]).map((r: any) => r.title_id), ...(progressRows ?? [] as any[]).map((r: any) => r.title_id)]);
     if (interactedIds.size === 0) {
       return [...allTitles].sort((a, b) => b.rating - a.rating).filter((t) => t.id !== excludeId).slice(0, limit);
     }

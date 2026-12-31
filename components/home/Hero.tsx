@@ -19,7 +19,7 @@ export default function Hero({ titles }: { titles: Title[] }) {
   }, [titles.length]);
 
   return (
-    <section className="relative h-[86vh] min-h-[560px] w-full overflow-hidden">
+    <section className="relative h-[60vh] min-h-[420px] max-h-[680px] w-full overflow-hidden">
       <AnimatePresence mode="sync">
         <motion.div
           key={active.id}

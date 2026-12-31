@@ -47,16 +47,19 @@ export default function NavbarClient({ isAuthenticated, initials, displayName, r
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2 group" aria-label="Prime Ciné - Accueil">
             <motion.div
-              initial={{ rotate: -8, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
+              initial={{ rotate: -8, opacity: 0, scale: .8 }}
+              animate={{ rotate: 0, opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              whileHover={{ rotate: -6, scale: 1.05 }}
-              className="flex h-8 w-8 md:h-9 md:w-9 items-center justify-center rounded bg-prime"
+              whileHover={{ rotate: -5, scale: 1.06 }}
+              className="flex h-10 w-11 md:h-12 md:w-12 items-center justify-center"
             >
-              <Film size={18} className="text-bone" strokeWidth={2.4} />
+              <svg viewBox="0 0 120 100" className="h-full w-full drop-shadow-[0_0_12px_rgba(237,16,43,.45)]" aria-hidden="true">
+                <path d="M18 78 28 17c2-10 16-12 21-2l18 36 9-36c3-12 19-12 22 0l7 63" stroke="#ed102b" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                <path d="M28 52c10-15 20-15 31 0 10 15 20 15 31 0" stroke="#ff5265" strokeWidth="4" strokeLinecap="round" fill="none" />
+              </svg>
             </motion.div>
-            <span className="font-display text-xl md:text-2xl font-semibold tracking-tight text-bone">
-              Prime <span className="text-prime">Ciné</span>
+            <span className="font-sans text-lg md:text-xl font-black tracking-[.13em] text-white">
+              PRIME <span className="text-[#ed102b]">CINÉ</span>
             </span>
           </Link>
 
